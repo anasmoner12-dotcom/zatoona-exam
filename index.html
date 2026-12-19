@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>امتحان الزتونة التجريبي</title>
+<meta name="claude:search" content="امتحان تجريبي في مبادئ الاقتصاد والاقتصاد الجزئي، أسئلة صح وغلط واختياري. الطالب يختار الفصول وعدد الأسئلة ويحل سؤال بسؤال، وفي الآخر يشوف عدد الغلطات وتصحيح كل غلطة وسببها. صفحة عربية بألوان الزيتون والأحمر والأزرق. Arabic microeconomics mock exam, practice quiz with corrections.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Rakkas&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191d0c);--ink:light-dark(#20260f,#f2f5da);--soft:light-dark(#f2f5da,#282e14);--line:light-dark(#c9cdb4,#4a5228);--mute:light-dark(#4a5038,#c3c9a0);--ol:light-dark(#647210,#a9b92a);--lime:#c6d32b;--dk:#20260f;--red:light-dark(#c9331b,#ff8a70);--blue:light-dark(#1f41c4,#9db2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:17px/1.6 'IBM Plex Sans Arabic',Tahoma,sans-serif;overflow-x:clip}
+h1,h2{font-family:Rakkas,'IBM Plex Sans Arabic',serif;font-weight:400;line-height:1.15;margin:0}
+h3,p,ol,ul{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:2px solid var(--ink);background:transparent;border-radius:10px;padding:8px 18px;font-weight:600}
+button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button:disabled{opacity:.35;cursor:default}
+.go{background:var(--ink);color:var(--bg)}
+.wrap{max-width:780px;margin:0 auto;padding-inline:20px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#start{background:var(--lime);color:var(--dk);min-height:100vh;--ink:#20260f;--bg:#c6d32b;--blue:#1f41c4}
+#start .wrap{padding-block:34px 40px;display:grid;gap:26px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:20px;align-items:center}
+.hero h1{font-size:clamp(40px,9vw,60px)}
+.hero p{margin-top:10px;max-width:34em;font-weight:500}
+.hero svg{width:100%;display:block}
+fieldset{border:0;padding:0;margin:0}
+legend{font-weight:700;font-size:18px;padding:0;margin-bottom:10px}
+.ch{display:flex;flex-wrap:wrap;gap:9px}
+.ch label{position:relative;display:flex;align-items:center;min-height:46px;padding:6px 16px;border:2px solid var(--dk);border-radius:10px;font-weight:600;cursor:pointer}
+.ch input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.ch label:has(:checked){background:var(--dk);color:#fff}
+.ch label:has(:focus-visible){outline:3px solid #1f41c4;outline-offset:3px}
+#begin{font-size:20px;padding:14px 30px;background:var(--dk);color:#fff;justify-self:start}
+.err{font-weight:700}
+#resume{background:#fff;border-radius:12px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.hint{font-size:15px;margin-top:10px}
+@media(max-width:560px){.hero{grid-template-columns:minmax(0,1fr) 116px;gap:10px}#begin{width:100%}}
+</style>
+<main id="start">
+  <div class="wrap">
+    <div class="hero">
+      <div><h1>امتحان الزتونة التجريبي</h1><p>مبادئ الاقتصاد والاقتصاد الجزئي. حل للآخر من غير ما تشوف الإجابات، وبعدها هتعرف غلطت في كام سؤال وليه.</p></div>
+      <svg viewBox="0 0 220 220" aria-hidden="true"><path d="M0 34L220 186" stroke="#d93a20" stroke-width="18"/><path d="M0 186L220 34" stroke="#1f41c4" stroke-width="18"/><g transform="translate(110 110) rotate(-24)"><ellipse rx="70" ry="55" fill="#647210"/><path d="M-47 -19A58 44 0 0 1 -6 -43" stroke="#fff" stroke-opacity=".55" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cx="43" cy="3" rx="17" ry="22" fill="#20260f" opacity=".35"/><ellipse cx="45" cy="3" rx="14" ry="19" fill="#d93a20"/></g></svg>
+    </div>
+    <div id="resume" hidden><b id="rtext"></b><button id="rgo">كمّل الامتحان</button></div>
+    <fieldset><legend>هتمتحن في إيه؟</legend><div class="ch" id="chs"></div><p class="hint">«سلوك المستهلك» مقفول لأنه مش من الخمس فصول في الكتاب. افتحه لو عليكم.</p></fieldset>
+    <fieldset><legend>كام سؤال؟</legend><div class="ch" id="cnt">
+      <label><input type="radio" name="n" id="n10" value="10">10 أسئلة</label>
+      <label><input type="radio" name="n" id="n25" value="25" checked>25، زي النهائي</label>
+      <label><input type="radio" name="n" id="nall" value="999">كل الأسئلة</label></div></fieldset>
+    <div><button id="begin">ابدأ الامتحان</button><p class="err" id="err" role="alert"></p></div>
+  </div>
+</main>
+
+<style>
+#exam{min-height:100vh;display:flex;flex-direction:column}
+.top{background:var(--soft);padding-block:12px}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px}
+.top b{font-size:18px}.top span{color:var(--mute);font-variant-numeric:tabular-nums}
+.pb{height:8px;background:var(--line)}.pb i{display:block;height:100%;background:var(--ol);transition:width .2s}
+#q{flex:1;padding-block:30px;width:100%}
+#qt{font:600 clamp(21px,4.6vw,27px)/1.6 'IBM Plex Sans Arabic',Tahoma,sans-serif;outline:0}
+.topic{color:var(--ol);font-weight:700;margin-bottom:6px}
+#ops{display:grid;gap:12px;margin-top:26px}
+#ops.tf{grid-template-columns:1fr 1fr}
+#ops button{min-height:60px;text-align:start;display:flex;gap:12px;align-items:center;font-size:18px;border-color:var(--line);border-radius:12px}
+#ops.tf button{justify-content:center;min-height:96px;font-size:24px;font-weight:700}
+#ops button:hover{border-color:var(--ink)}
+#ops button[aria-pressed=true]{background:var(--lime);border-color:var(--dk);color:var(--dk)}
+#ops svg{width:28px;height:28px;flex:none}
+.bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding-block:12px calc(12px + env(safe-area-inset-bottom,0px))}
+.bar .wrap{display:flex;gap:10px;justify-content:space-between}
+.bar button{flex:1;max-width:220px}
+details{margin-top:30px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px;color:var(--mute)}
+summary::before{content:"+";font-weight:700;font-size:20px}details[open] summary::before{content:"−"}
+#map{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:7px}
+#map button{padding:0;border:1.5px solid var(--line);border-radius:8px}
+#map .d{background:var(--ol);border-color:var(--ol);color:var(--bg)}
+#map [aria-current]{outline:3px solid var(--ink);outline-offset:1px}
+#conf{background:var(--soft);border-radius:12px;padding:16px 18px;margin-top:24px}
+#conf div{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+</style>
+<main id="exam" hidden>
+  <div class="top"><div class="wrap"><b id="pos"></b><span id="done"></span></div></div>
+  <div class="pb"><i id="fill"></i></div>
+  <div class="wrap" id="q">
+    <p class="topic" id="tp"></p>
+    <h2 id="qt" tabindex="-1"></h2>
+    <div id="ops"></div>
+    <div id="conf" hidden><b id="ctext"></b><div><button class="go" id="cyes">سلّم الورقة</button><button id="cno">أرجع أكمّل</button></div></div>
+    <details><summary>كل الأسئلة</summary><div id="map"></div></details>
+  </div>
+  <div class="bar"><div class="wrap"><button id="prev">السابق</button><button id="next" class="go">التالي</button></div></div>
+</main>
+
+<style>
+#res{padding-bottom:50px}
+.score{background:var(--lime);color:var(--dk);padding-block:34px 30px}
+.score h1{font-size:clamp(38px,9vw,62px);outline:0}
+.score p{margin-top:8px;font-weight:600;font-size:18px}
+#tray{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+#tray svg{width:40px;height:32px;display:block}
+.key{font-size:15px!important;font-weight:500!important}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.score button{--ink:#20260f;--bg:#fff;border-color:#20260f}
+#res h2{font-size:32px;margin:34px 0 14px}
+.tb{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.6em;gap:6px 12px;align-items:center}
+.tb div{height:18px;background:var(--soft);border-radius:4px;overflow:hidden}.tb i{display:block;height:100%;background:var(--ol)}
+.tb span{font-variant-numeric:tabular-nums;text-align:end}
+.fix{list-style:none;padding:0}
+.fix li{padding-block:18px;border-top:1px solid var(--line)}
+.fix li:first-child{border-top:2px solid var(--ink)}
+.fix .qq{font-weight:600;font-size:18px}
+.fix dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;margin:10px 0 0}
+.fix dt{color:var(--mute)}.fix dd{margin:0;font-weight:700}
+.bad{color:var(--red)}.good{color:var(--blue)}
+.why{background:var(--soft);border-radius:10px;padding:10px 14px;margin-top:12px}
+.why small{display:block;font-size:15px;color:var(--mute);margin-top:2px}
+.note{color:var(--mute);font-size:15px;margin-top:30px}
+</style>
+<main id="res" hidden>
+  <div class="score"><div class="wrap">
+    <h1 id="head" tabindex="-1"></h1><p id="sub"></p>
+    <ul id="tray"></ul><p class="key" id="key"></p>
+    <div class="acts"><button class="go" id="again">امتحان جديد</button><button id="redo">امتحني في الغلطات بس</button></div>
+  </div></div>
+  <div class="wrap">
+    <section id="weak"><h2>مستواك في كل جزء</h2><div class="tb" id="tb"></div></section>
+    <section id="fixs"><h2>تصحيح الغلطات</h2><ol class="fix" id="fix"></ol></section>
+    <details><summary>الأسئلة اللي جاوبتها صح</summary><ol class="fix" id="ok"></ol></details>
+    <p class="note">أرقام الصفحات من ملف «الزتونة» بعد التعديل (52 صفحة). الإجابات من الكتاب وقواعد المادة، مش من نموذج إجابة رسمي.</p>
+  </div>
+</main>
+
+<script>
+{
+const CH={1:'مقدمة الاقتصاد',2:'المشكلة الاقتصادية',3:'الأنظمة الاقتصادية',4:'الطلب والعرض',5:'المرونة',6:'سلوك المستهلك'};
+const W={1:.06,2:.2,3:.14,4:.34,5:.26,6:.2};
+// [الفصل, المجموعة, السؤال, الاختيارات أو 0 لصح وغلط, الإجابة (1 صح، 0 غلط، أو رقم الاختيار), السبب, الصفحة]
+const Q=[
+[1,'def','علم الاقتصاد هو العلم الذي يبحث في كيفية حل المشاكل الاقتصادية',0,1,'بيدور على أفضل استخدام للموارد المحدودة عشان يشبع حاجات غير محدودة.',2],
+[1,'macro','التضخم والبطالة من موضوعات الاقتصاد الجزئي',0,0,'التضخم والبطالة بيخصوا الاقتصاد ككل، يبقوا اقتصاد كلي.',3],
+[1,'micro','التحليل الاقتصادي الجزئي يدرس',['الدخل القومي','الفرد والأسرة والمنشأة','التضخم','الاستثمار الكلي'],1,'الجزئي بيدرس الوحدات الفردية. الباقي كله كلي.',3],
+[1,'soc','علم الاقتصاد هو أحد العلوم',['الطبيعية','الرياضية','الاجتماعية','الفيزيائية'],2,'لأنه بيدرس السلوك الإنساني.',2],
+[1,'robb','عرّف «روبنز» علم الاقتصاد بأنه علم',['الثروة','الندرة والاختيار','الإنتاج والتوزيع','الرفاهية العامة'],1,'روبنز ركز على الندرة والاختيار. الإنتاج والتوزيع تعريف جون ستيوارت ميل.',4],
+[2,'meas','من خصائص الحاجات الإنسانية أنها لا تقبل القياس',0,0,'الحاجات قابلة للقياس وقابلة للإشباع.',7],
+[2,'scar','ندرة الموارد الاقتصادية أحد أركان المشكلة الاقتصادية',0,1,'الأركان تلاتة: الندرة النسبية، وتعدد الحاجات، والاختيار.',5],
+[2,'gen','تتميز المشكلة الاقتصادية بصفة العمومية بالنسبة للفرد والمجتمع',0,1,'بتواجه الكل. اللي بيختلف هو طريقة الحل.',6],
+[2,'gen','المشكلة الاقتصادية تواجه الدول الفقيرة فقط',0,0,'بتواجه كل المجتمعات، المتقدمة والمتخلفة.',6],
+[2,'free','تتميز السلع الحرة بسهولة الحصول عليها',0,1,'موجودة بكميات غير محدودة ومن غير جهد، زي الهواء.',8],
+[2,'rel','يعود عجز الموارد الاقتصادية عن إشباع جميع الحاجات الإنسانية إلى',['انعدام الموارد','الندرة النسبية','الندرة المطلقة','لا شيء مما سبق'],1,'المورد موجود، بس قليل بالنسبة للحاجات.',6],
+[2,'char','من خصائص الحاجات الإنسانية أنها',['متطورة','متجددة','متزايدة','كل ما سبق'],3,'وكمان متكررة ونسبية وقابلة للقياس وقابلة للإشباع.',7],
+[2,'cons','السلع التي تشبع الحاجات الإنسانية بطريقة مباشرة هي السلع',['الاستهلاكية','الإنتاجية','الوسيطة','الحرة'],0,'الإنتاجية بتشبع بطريقة غير مباشرة.',8],
+[2,'dur','السلع التي تفقد قدرتها على الإشباع تدريجيًا مع تكرار استخدامها هي السلع',['الفانية','غير القابلة للفناء','المعمرة','الحرة'],2,'الفانية بتخلص من أول استخدام، والمعمرة تدريجيًا.',8],
+[2,'free2','السلع التي لا يبذل الإنسان أي جهد أو عناء في سبيل الحصول عليها هي السلع',['الاقتصادية','الحرة','الإنتاجية','الفانية'],1,'السلع الاقتصادية محدودة وليها ثمن.',8],
+[2,'wlth','رصيد المخزون من السلع الاقتصادية الموجودة في وقت معين هو',['الدخل','الثروة','المنفعة','الحاجة'],1,'كلمة «رصيد» و«في وقت معين» بتدل على الثروة.',8],
+[2,'opp','تكلفة الفرصة البديلة هي مجموع كل البدائل المضحى بها',0,0,'هي قيمة أفضل بديل واحد بس، مش مجموعهم.',9],
+[2,'opp','أمامك ثلاث وظائف بـ 20000 و30000 و40000 واخترت دخول الكلية. تكلفة الفرصة البديلة',['20000','30000','40000','90000'],2,'أعلى بديل ضحيت بيه، مش مجموع البدائل.',9],
+[2,'rent','مقابل عنصر الأرض في الإنتاج هو',['الأجر','الريع','الفائدة','الربح'],1,'العمل أجر، والأرض ريع، ورأس المال فائدة، والتنظيم ربح.',6],
+[2,'ppf','منحنى إمكانيات الإنتاج مقعر بسبب',['ثبات تكلفة الفرصة البديلة','تزايد تكلفة الفرصة البديلة','نقص الموارد','تناقص الحاجات'],1,'لو التكلفة ثابتة المنحنى يبقى خط مستقيم.',9],
+[2,'ppf2','النقطة داخل منحنى إمكانيات الإنتاج تعني وجود موارد غير مستغلة',0,1,'جوه المنحنى إهدار، وعليه كفاءة، وبره مش ممكن حاليًا.',9],
+[3,'mono','نمو ظاهرة الاحتكار من عيوب النظام الاقتصادي الرأسمالي',0,1,'عيوبه: الاحتكار، وسوء توزيع الدخل، والحرية الوهمية.',11],
+[3,'guard','تعرف الدولة باسم الدولة الحارسة في ظل النظام',['الرأسمالي','التقليدي','الاشتراكي','المختلط'],0,'دورها الرقابة والحماية بس.',11],
+[3,'mix','النظام الاقتصادي المنتشر حاليًا في العالم خاصة في الدول المتقدمة هو',['الرأسمالي','المختلط','الاشتراكي','التقليدي'],1,'المختلط بيجمع بين السوق والتخطيط.',13],
+[3,'need','إشباع الحاجات العامة للأفراد أحد عناصر النظام',['الاشتراكي','التقليدي','المختلط','الرأسمالي'],0,'الاشتراكي بينتج لتلبية احتياجات المجتمع، مش للربح بس.',12],
+[3,'plan','التخطيط المركزي من عناصر النظام الاشتراكي',0,1,'الدولة بتحدد الأسعار والأجور والإنتاج.',12],
+[3,'inter','في سوق المنافسة الكاملة لا تتدخل الحكومة في تحديد الأسعار، وهو ما يتبع في ظل النظام الرأسمالي',0,1,'السعر بيحدده العرض والطلب.',11],
+[3,'trad','النظام الذي يعتمد على العادات والموروثات وهو أقدم نظام هو',['الرأسمالي','الاشتراكي','التقليدي','المختلط'],2,'بيقوم غالبًا على الزراعة والصيد.',13],
+[3,'own','يقوم النظام الرأسمالي على الملكية الجماعية لوسائل الإنتاج',0,0,'بيقوم على الملكية الفردية. الجماعية للاشتراكي.',11],
+[3,'mot','ضعف الحوافز والبيروقراطية من عيوب النظام الرأسمالي',0,0,'دي من عيوب النظام الاشتراكي.',12],
+[4,'dlaw','قانون الطلب ينص على وجود علاقة طردية بين سعر السلعة والكمية المطلوبة منها',0,0,'العلاقة عكسية: السعر يزيد والكمية المطلوبة تقل.',14],
+[4,'dslope','منحنى الطلب سالب الميل ويتجه من أعلى إلى أسفل',0,1,'لأن العلاقة بين السعر والكمية المطلوبة عكسية.',15],
+[4,'slaw','قانون العرض ينص على وجود علاقة ... بين سعر السلعة والكمية المعروضة منها',['طردية','عكسية','متوازنة','متساوية'],0,'السعر يزيد فالمنتج يعرض أكتر عشان الربح.',19],
+[4,'num','كلما زاد عدد مستهلكي السلعة انخفض الطلب عليها',0,0,'الطلب بيزيد والمنحنى يروح يمين.',18],
+[4,'taste','ذوق المستهلك لا يؤثر على الكمية المطلوبة من السلعة',0,0,'الذوق من محددات الطلب الخمسة.',18],
+[4,'eq','عند نقطة التوازن تتساوى الكمية المطلوبة مع الكمية المعروضة',0,1,'وده بيحصل عند تقاطع المنحنيين.',21],
+[4,'xd','يتحقق الطلب الزائد عند الأسعار الأقل من سعر التوازن وذات إشارة موجبة',0,1,'السعر رخيص فالمطلوب أكبر من المعروض.',22],
+[4,'xd','يتحقق الطلب الزائد عند الأسعار الأعلى من سعر التوازن وذات إشارة موجبة',0,0,'عند الأسعار الأقل. الأعلى بيعمل عرض زائد.',22],
+[4,'xs','يتحقق العرض الزائد عند الأسعار الأقل من سعر التوازن وذات إشارة موجبة',0,0,'عند الأسعار الأعلى من سعر التوازن.',22],
+[4,'xs','عند الأسعار الأعلى من سعر التوازن يتحقق فائض عرض',0,1,'السعر غالي فالمعروض أكبر من المطلوب.',22],
+[4,'one','التوازن يتحقق عندما يكون الطلب والعرض الزائد يساوي واحد صحيح',0,0,'يساوي صفر، لأن المطلوب = المعروض.',22],
+[4,'push','فائض الطلب يدفع السعر إلى الانخفاض',0,0,'بيدفعه للارتفاع لحد ما يوصل للتوازن.',22],
+[4,'dup','انتقال منحنى الطلب لأعلى يعمل على انخفاض كل من الكمية التوازنية والسعر التوازني',0,0,'الطلب زاد، فالسعر والكمية الاتنين يزيدوا.',23],
+[4,'sup','انتقال منحنى العرض لليمين يعمل على انخفاض كل من الكمية التوازنية والسعر التوازني',0,0,'العرض زاد: السعر يقل، لكن الكمية تزيد.',23],
+[4,'ddn','انتقال منحنى الطلب لأسفل يعمل على زيادة كل من الكمية التوازنية والسعر التوازني',0,0,'الطلب قل، فالسعر والكمية الاتنين يقلوا.',23],
+[4,'sdn','انتقال منحنى العرض لليسار يعمل على زيادة كل من الكمية التوازنية والسعر التوازني',0,0,'العرض قل: السعر يزيد، لكن الكمية تقل.',23],
+[4,'dup','إذا زاد الطلب مع ثبات العرض فإن سعر التوازن وكمية التوازن',['ينخفضان','يرتفعان','يرتفع السعر وتنخفض الكمية','لا يتغيران'],1,'الطلب بيحرك السعر والكمية في نفس الاتجاه.',23],
+[4,'sup','إذا زاد العرض مع ثبات الطلب فإن',['السعر يرتفع والكمية تقل','السعر ينخفض والكمية تزيد','الاثنين يرتفعان','الاثنين ينخفضان'],1,'العرض بيحرك السعر والكمية عكس بعض.',23],
+[4,'move','تغير سعر السلعة يؤدي إلى انتقال منحنى الطلب بالكامل',0,0,'بيعمل حركة على نفس المنحنى. العوامل التانية هي اللي بتنقله.',17],
+[4,'move','أي مما يلي يؤدي إلى حركة على نفس منحنى الطلب؟',['تغير الدخل','تغير الذوق','تغير سعر السلعة نفسها','تغير عدد المستهلكين'],2,'الباقي بينقل المنحنى كله.',17],
+[4,'inc','ارتفاع دخل المستهلك ينقل منحنى الطلب على السلعة العادية لليمين',0,1,'الدخل علاقته طردية بالسلع العادية، وعكسية بالرديئة.',18],
+[4,'tax','زيادة الضرائب على المنتج تنقل منحنى العرض لليمين',0,0,'التكلفة بتزيد فالعرض يقل، والمنحنى يروح يسار.',20],
+[4,'sub','إذا زادت الإعانات للمنتجين فإن منحنى العرض',['ينتقل يمينًا','ينتقل يسارًا','لا ينتقل','يصبح رأسيًا'],0,'التكلفة بتقل فالعرض يزيد.',20],
+[4,'comp','إذا ارتفع سعر السيارات زاد الطلب على إطارات السيارات',0,0,'سلع مكملة، فالطلب على الإطارات يقل.',18],
+[4,'subst','إذا زاد سعر القهوة فإن الطلب على الشاي',['يقل','يزيد','يظل ثابتًا','ينعدم'],1,'سلع بديلة، فالناس بتتحول للشاي.',18],
+[4,'giff','سلع جيفن تمثل استثناء من قانون الطلب',0,1,'الاستثناءين: السلع الرديئة (جيفن) والسلع التفاخرية.',16],
+[4,'eff','الرغبة في الشراء وحدها تكفي ليكون الطلب فعالًا',0,0,'لازم رغبة ومعاها قدرة على الشراء.',14],
+[4,'calc','عند سعر 40 كانت الكمية المطلوبة 2 والمعروضة 4. حالة السوق',['توازن','فائض طلب','فائض عرض','لا يمكن التحديد'],2,'المعروض أكبر من المطلوب بوحدتين.',21],
+[5,'lux','قيمة مرونة الطلب الدخلية تكون سالبة لسلع الرفاهية',0,0,'موجبة وأكبر من 1. السالبة للسلع الرديئة.',30],
+[5,'cx','إذا كانت مرونة الطلب التبادلية سالبة تكون السلعتان مكملتين',0,1,'سالبة مكملة، وموجبة بديلة، وصفر مستقلة.',31],
+[5,'cx','إذا كانت مرونة الطلب التبادلية موجبة تكون السلعتان مكملتين',0,0,'الموجبة يعني سلعتين بديلتين.',31],
+[5,'es0','عندما تساوي مرونة العرض الصفر يكون العرض قليل المرونة',0,0,'اسمه عديم المرونة. القليل بيبقى أكبر من صفر وأقل من 1.',32],
+[5,'cx0','إذا كانت مرونة الطلب التبادلية تساوي صفر فالسلعتان',['بديلتان','مكملتان','مستقلتان','رديئتان'],2,'سعر واحدة ما بيأثرش على الطلب على التانية.',31],
+[5,'tea','مرونة الطلب التبادلية بين الشاي والقهوة موجبة',0,1,'لأنهم سلعتين بديلتين.',31],
+[5,'inf','مرونة الطلب الدخلية للسلع الرديئة موجبة',0,0,'سالبة: الدخل يزيد فالطلب عليها يقل.',30],
+[5,'unit','إذا كانت مرونة الطلب تساوي الواحد الصحيح فالطلب لا نهائي المرونة',0,0,'اسمه متكافئ المرونة.',26],
+[5,'vert','منحنى الطلب عديم المرونة خط رأسي موازٍ لمحور السعر',0,1,'الكمية ثابتة مهما اتغير السعر.',26],
+[5,'el18','إذا كانت مرونة الطلب السعرية 1.8 فالطلب',['غير مرن','مرن','متكافئ المرونة','عديم المرونة'],1,'أي رقم أكبر من 1 يبقى طلب مرن.',26],
+[5,'alt','كلما زادت بدائل السلعة كان الطلب عليها أكثر مرونة',0,1,'المستهلك يقدر يهرب للبديل لو السعر زاد.',27],
+[5,'cut','إذا كان الطلب مرنًا فمن مصلحة المنتج رفع السعر',0,0,'يخفض السعر، لأن الكمية هتزيد بنسبة أكبر والإيراد يزيد.',28],
+[5,'rev','الطلب غير مرن ورفع المنتج السعر، فإن الإيراد الكلي',['يزيد','يقل','يظل ثابتًا','ينعدم'],0,'الكمية بتقل بنسبة أقل من زيادة السعر.',28],
+[5,'pow','سلطة المنتج في تحديد الثمن كبيرة إذا كان الطلب مرنًا',0,0,'قليلة، لأن المستهلك هيسيبه لو غلّى.',28],
+[5,'burd','إذا كان الطلب غير مرن تحمل المستهلك الجزء الأكبر من عبء الضريبة',0,1,'المنتج بيقدر ينقل معظم الضريبة للسعر.',29],
+[5,'yield','تفرض الدولة الضريبة على سلع طلبها غير مرن لزيادة الحصيلة',0,1,'الحصيلة بتتناسب عكسيًا مع المرونة.',29],
+[5,'kam','الطلب على السلع الكمالية قليل المرونة',0,0,'الكمالية طلبها كبير المرونة، والضرورية قليل.',27],
+[5,'sgn','مرونة العرض السعرية إشارتها سالبة',0,0,'موجبة، لأن العلاقة بين السعر والعرض طردية.',32],
+[5,'ci','زاد الدخل 20% وزادت الكمية المطلوبة 10%. المرونة الدخلية تساوي',['2','0.5','1','صفر'],1,'نسبة الكمية ÷ نسبة الدخل = 10 ÷ 20 = 0.5.',30],
+[5,'cp','زاد السعر من 10 إلى 12 فقلت الكمية المطلوبة من 100 إلى 60. مرونة الطلب تساوي',['0.5','1','2','4'],2,'الكمية اتغيرت 40% والسعر 20%، و40 ÷ 20 = 2.',25],
+[5,'time','يكون الطلب أكثر مرونة في الفترة القصيرة منه في الفترة الطويلة',0,0,'العكس. مع الوقت المستهلك بيلاقي بدائل.',27],
+[6,'ic','يعبر منحنى السواء الأعلى على مستوى الإشباع الأقل',0,0,'الأعلى معناه إشباع أكبر.',47],
+[6,'cs','المنفعة الحدية للوحدة 25 وسعرها 20، إذن فائض المستهلك = 5',0,1,'الفائض = المنفعة الحدية − السعر = 25 − 20 = 5.',46],
+[6,'mrs','انتقل المستهلك من 10 طعام و50 ملابس إلى 20 طعام و30 ملابس على نفس المنحنى. معدل الإحلال الحدي بالقيمة المطلقة',['صفر','0.5','1','2'],3,'نقص الملابس 20 مقابل زيادة الطعام 10، و20 ÷ 10 = 2.',48],
+[6,'cseq','عند التوازن يكون فائض المستهلك مساويًا للواحد الصحيح',0,0,'يساوي صفر، لأن المنفعة الحدية = السعر.',46],
+[6,'tan','التوازن باستخدام منحنيات السواء يتحقق عندما يكون ميل خط الدخل أكبر من ميل منحنى السواء',0,0,'لما الميلين يتساووا عند نقطة التماس.',47],
+[6,'conv','الشكل المحدب لمنحنى السواء يعبر عن معدل الإحلال الحدي المتناقص',0,1,'كل وحدة زيادة بتضحي قصادها بأقل.',48],
+[6,'sat','حد التشبع هو الحد الذي تصل فيه المنفعة الحدية أقصاها وتساوي المنفعة الكلية الصفر',0,0,'العكس: الكلية في أقصاها والحدية صفر.',46],
+[6,'cs2','يتحقق فائض المستهلك إذا كان سعر السلعة أكبر من منفعتها الحدية',0,0,'لازم المنفعة الحدية تبقى أكبر من السعر.',46],
+[6,'tu','المنفعة الكلية هي مجموع المنافع التي يحصل عليها الشخص من استهلاكه لعدد معين من وحدات السلعة',0,1,'أما الحدية فهي منفعة آخر وحدة بس.',46],
+[6,'dim','طبقًا لقانون تناقص المنفعة الحدية فإن المنفعة الكلية تزيد ولكن بمعدل متناقص',0,1,'كل وحدة جديدة بتضيف إشباع أقل من اللي قبلها.',46],
+[6,'cross','منحنيات السواء يمكن أن تتقاطع',0,0,'ما بتتقاطعش، لأن كل منحنى مستوى إشباع مختلف.',47]
+];
+const $=i=>document.getElementById(i),KEY='zatoona-exam-1';
+let S={view:'start',ids:[],ans:{},i:0};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const lab=(q,v)=>v==null?'ما جاوبتش':q[3]?q[3][v]:v?'صح':'غلط';
+const AR=(n,one,two,few,many)=>n===1?one:n===2?two:n<=10?n+' '+few:n+' '+many;
+const IC=['<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 6L22 22M22 6L6 22" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>','<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 15L11 21L23 7" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'];
+
+function pick(chs,n){
+  const pool=shuf(Q.map((q,i)=>i).filter(i=>chs.includes(Q[i][0])));
+  if(n>=pool.length)return pool;
+  const tot=chs.reduce((a,c)=>a+W[c],0),out=[],used=new Set,by={};
+  const take=i=>{out.push(i);used.add(Q[i][0]+Q[i][1])};
+  for(const c of [...chs].sort((a,b)=>W[a]-W[b])){const want=Math.max(1,Math.round(n*W[c]/tot));by[c]=0;
+    for(const i of pool)if(by[c]<want&&out.length<n&&Q[i][0]===c&&!used.has(c+Q[i][1])){take(i);by[c]++}}
+  for(const i of pool)if(out.length<n&&!used.has(Q[i][0]+Q[i][1]))take(i);
+  for(const i of pool)if(out.length<n&&!out.includes(i))out.push(i);
+  return shuf(out);
+}
+function show(v,focus){
+  S.view=v;for(const x of['start','exam','res'])$(x).hidden=x!==v;save();
+  if(v==='start')home();if(v==='exam')draw(focus);if(v==='res')result(focus);
+  if(focus)scrollTo(0,0);
+}
+function home(){
+  const open=S.ids.length&&!S.fin;$('resume').hidden=!open;
+  if(open)$('rtext').textContent='عندك امتحان مفتوح، جاوبت '+Object.keys(S.ans).length+' من '+S.ids.length;
+}
+function begin(ids){S={view:'exam',ids,ans:{},i:0,fin:false};show('exam',true)}
+function draw(focus){
+  const n=S.ids.length,id=S.ids[S.i],q=Q[id],d=Object.keys(S.ans).length;
+  $('pos').textContent='سؤال '+(S.i+1)+' من '+n;$('done').textContent='جاوبت '+d;
+  $('fill').style.width=d/n*100+'%';$('tp').textContent=(q[3]?'اختار الإجابة':'صح ولا غلط؟')+' · '+CH[q[0]];
+  $('qt').textContent=q[2];
+  const o=$('ops');o.className=q[3]?'':'tf';
+  o.innerHTML=q[3]?q[3].map((t,k)=>`<button data-v="${k}" aria-pressed="${S.ans[id]===k}"><b>${'أبجد'[k]}</b>${t}</button>`).join(''):[1,0].map(k=>`<button data-v="${k}" aria-pressed="${S.ans[id]===k}">${IC[k]}${k?'صح':'غلط'}</button>`).join('');
+  $('prev').disabled=!S.i;$('next').textContent=S.i===n-1?'سلّم الورقة':'التالي';$('conf').hidden=true;
+  $('map').innerHTML=S.ids.map((x,k)=>`<button data-k="${k}" class="${x in S.ans?'d':''}" aria-label="سؤال ${k+1}${x in S.ans?'، متجاوب':''}" ${k===S.i?'aria-current="true"':''}>${k+1}</button>`).join('');
+  if(focus)$('qt').focus({preventScroll:true});
+}
+function go(k){S.i=Math.max(0,Math.min(S.ids.length-1,k));save();draw(true);scrollTo(0,0)}
+function ask(){
+  const left=S.ids.length-Object.keys(S.ans).length;
+  $('ctext').textContent=left?'لسه '+AR(left,'سؤال واحد','سؤالين','أسئلة','سؤال')+' من غير إجابة. تسلّم برضه؟':'جاوبت على كل الأسئلة. تسلّم الورقة؟';
+  $('conf').hidden=false;$('cyes').focus();$('conf').scrollIntoView({block:'center'});
+}
+const item=(id,bad)=>{const q=Q[id],a=S.ans[id];return `<li><p class="qq">${S.ids.indexOf(id)+1}. ${q[2]}</p><dl>${bad?`<dt>إجابتك</dt><dd class="bad">${lab(q,a)}</dd>`:''}<dt>الإجابة</dt><dd class="good">${lab(q,q[4])}</dd></dl><div class="why">${q[5]}<small>راجع صفحة ${q[6]} في الملف</small></div></li>`};
+const olive=c=>c===1?'<svg viewBox="-34 -27 68 54"><ellipse rx="29" ry="22" fill="#647210" transform="rotate(-20)"/><ellipse cx="17" cy="-6" rx="6" ry="8" fill="#d93a20" transform="rotate(-20 17 -6)"/></svg>':`<svg viewBox="-34 -27 68 54"><ellipse rx="27" ry="20" fill="${c===0?'#d93a20':'none'}" stroke="${c===0?'#d93a20':'#20260f'}" stroke-width="3" ${c===0?'':'stroke-dasharray="6 5"'} transform="rotate(-20)"/>${c===0?'<path d="M-9 -9L9 9M9 -9L-9 9" stroke="#fff" stroke-width="5" stroke-linecap="round"/>':''}</svg>`;
+function result(focus){
+  S.fin=true;save();
+  const st=S.ids.map(i=>S.ans[i]==null?2:S.ans[i]===Q[i][4]?1:0),n=S.ids.length,ok=st.filter(x=>x===1).length,w=st.filter(x=>x===0).length,e=n-ok-w;
+  $('head').textContent=w?'عندك '+AR(w,'غلطة واحدة','غلطتين','غلطات','غلطة'):e?'مفيش غلطات في اللي حليته':'ولا غلطة';
+  $('sub').textContent=`${ok} صح من ${n}، يعني ${Math.round(ok/n*100)}%`+(e?`، و${AR(e,'سؤال واحد','سؤالين','أسئلة','سؤال')} من غير إجابة`:'');
+  $('tray').innerHTML=st.map((c,k)=>`<li role="img" aria-label="سؤال ${k+1}: ${['غلط','صح','من غير إجابة'][c]}">${olive(c)}</li>`).join('');
+  $('key').textContent='كل زتونة سؤال بالترتيب. الأحمر غلط'+(e?'، والفاضي من غير إجابة':'')+'.';
+  const bad=S.ids.filter((_,k)=>st[k]!==1),good=S.ids.filter((_,k)=>st[k]===1);
+  $('redo').hidden=$('fixs').hidden=!bad.length;
+  $('fix').innerHTML=bad.map(i=>item(i,1)).join('');
+  $('ok').innerHTML=good.map(i=>item(i,0)).join('');$('ok').parentNode.hidden=!good.length;
+  const cs=[1,2,3,4,5,6].map(c=>{const x=S.ids.map((i,k)=>[i,k]).filter(([i])=>Q[i][0]===c);return[c,x.length,x.filter(([,k])=>st[k]===1).length]}).filter(x=>x[1]);
+  $('tb').innerHTML=cs.map(([c,t,g])=>`<b>${CH[c]}</b><div><i style="width:${g/t*100}%"></i></div><span>${g} من ${t}</span>`).join('');
+  if(focus)$('head').focus({preventScroll:true});
+}
+$('chs').innerHTML=[4,5,2,3,1,6].map(c=>`<label><input type="checkbox" id="c${c}" value="${c}" ${c<6?'checked':''}>${CH[c]}</label>`).join('');
+$('begin').onclick=()=>{
+  const c=[...document.querySelectorAll('#chs input:checked')].map(x=>+x.value);
+  $('err').textContent=c.length?'':'اختار جزء واحد على الأقل.';
+  if(c.length)begin(pick(c,+document.querySelector('#cnt input:checked').value));
+};
+$('rgo').onclick=()=>show('exam',true);
+$('ops').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.ans[S.ids[S.i]]=+b.dataset.v;save();draw();$('ops').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+$('prev').onclick=()=>go(S.i-1);
+$('next').onclick=()=>S.i===S.ids.length-1?ask():go(S.i+1);
+$('map').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.k)};
+$('cno').onclick=()=>{const k=S.ids.findIndex(i=>!(i in S.ans));go(k<0?S.i:k)};
+$('cyes').onclick=()=>show('res',true);
+$('again').onclick=()=>show('start',true);
+$('redo').onclick=()=>begin(shuf(S.ids.filter(i=>S.ans[i]!==Q[i][4])));
+addEventListener('keydown',e=>{
+  if(S.view!=='exam'||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==='ArrowLeft'&&S.i<S.ids.length-1)go(S.i+1);
+  else if(e.key==='ArrowRight'&&S.i)go(S.i-1);
+  else if(/^[1-4]$/.test(e.key))$('ops').children[e.key-1]?.click();
+});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+const boot=d=>{const s=d?.ids?d:load();if(s?.ids?.every(i=>Q[i]))S=s;show(S.view==='exam'&&!d?.ids?'start':S.view||'start')};
+hot?.ready?hot.ready(boot):boot(hot?.data??{});
+}
+</script>
+</body>
+</html>
