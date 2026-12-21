@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>امتحان الزتونة التجريبي: أساسيات الحاسب ونظم التشغيل</title>
+<meta name="claude:search" content="امتحان تجريبي في أساسيات الحاسب ونظم التشغيل، أسئلة صح وغلط واختياري. الطالب يختار الفصول وعدد الأسئلة ويحل سؤال بسؤال، وفي الآخر يشوف عدد الغلطات وتصحيح كل غلطة وسببها. صفحة عربية بألوان الزيتون والأحمر والأزرق. Arabic microeconomics mock exam, practice quiz with corrections.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Rakkas&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#12152a);--ink:light-dark(#141a2e,#eef0ff);--soft:light-dark(#eceeff,#1f2440);--line:light-dark(#c9ccda,#3a4066);--mute:light-dark(#4d5470,#b4b9d6);--ol:light-dark(#3b3fd8,#9a9dff);--lime:#ffd23f;--dk:#141a2e;--red:light-dark(#c9331b,#ff8a70);--blue:light-dark(#0c8c6a,#5fd3b0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:17px/1.6 'IBM Plex Sans Arabic',Tahoma,sans-serif;overflow-x:clip}
+h1,h2{font-family:Rakkas,'IBM Plex Sans Arabic',serif;font-weight:400;line-height:1.15;margin:0}
+h3,p,ol,ul{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:2px solid var(--ink);background:transparent;border-radius:10px;padding:8px 18px;font-weight:600}
+button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button:disabled{opacity:.35;cursor:default}
+.go{background:var(--ink);color:var(--bg)}
+.wrap{max-width:780px;margin:0 auto;padding-inline:20px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.mt{display:inline-block;font:700 13px/1.6 "IBM Plex Sans Arabic";background:var(--dk);color:#fff;border-radius:6px;padding:0 7px;vertical-align:middle;margin-inline-start:6px}</style>
+</head>
+<body>
+
+<style>
+#start{background:var(--lime);color:var(--dk);min-height:100vh;--ink:#20260f;--bg:#ffd23f;--blue:#0c8c6a}
+#start .wrap{padding-block:34px 40px;display:grid;gap:26px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:20px;align-items:center}
+.hero h1{font-size:clamp(40px,9vw,60px)}
+.hero p{margin-top:10px;max-width:34em;font-weight:500}
+.hero svg{width:100%;display:block}
+fieldset{border:0;padding:0;margin:0}
+legend{font-weight:700;font-size:18px;padding:0;margin-bottom:10px}
+.ch{display:flex;flex-wrap:wrap;gap:9px}
+.ch label{position:relative;display:flex;align-items:center;min-height:46px;padding:6px 16px;border:2px solid var(--dk);border-radius:10px;font-weight:600;cursor:pointer}
+.ch input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.ch label:has(:checked){background:var(--dk);color:#fff}
+.ch label:has(:focus-visible){outline:3px solid #0c8c6a;outline-offset:3px}
+#begin{font-size:20px;padding:14px 30px;background:var(--dk);color:#fff;justify-self:start}
+.err{font-weight:700}
+#resume{background:#fff;border-radius:12px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.hint{font-size:15px;margin-top:10px}
+@media(max-width:560px){.hero{grid-template-columns:minmax(0,1fr) 116px;gap:10px}#begin{width:100%}}
+</style>
+<main id="start">
+  <div class="wrap">
+    <div class="hero">
+      <div><h1>امتحان الزتونة التجريبي</h1><p>أساسيات الحاسب ونظم التشغيل. حل للآخر من غير ما تشوف الإجابات، وبعدها هتعرف غلطت في كام سؤال وليه.</p></div>
+      <svg viewBox="0 0 220 220" aria-hidden="true"><rect width="220" height="220" rx="24" fill="#ffd23f"/><path d="M70 30V190M30 70H190" stroke="#141a2e" stroke-width="12" stroke-linecap="round"/><path d="M110 30V190M30 110H190" stroke="#141a2e" stroke-width="12" stroke-linecap="round"/><path d="M150 30V190M30 150H190" stroke="#141a2e" stroke-width="12" stroke-linecap="round"/><rect x="48" y="48" width="124" height="124" rx="16" fill="#141a2e"/><rect x="80" y="80" width="60" height="60" rx="6" fill="#ffd23f"/><text x="110" y="124" text-anchor="middle" font-family="Rakkas" font-size="34" fill="#141a2e">OS</text></svg>
+    </div>
+    <div id="resume" hidden><b id="rtext"></b><button id="rgo">كمّل الامتحان</button></div>
+    <fieldset><legend>هتمتحن في إيه؟</legend><div class="ch" id="chs"></div><p class="hint">«الجمود» عليه نقطة في الفهرس مش X، شيله لو الدكتور قال إنه ملغي. وأسئلة الميدترمين جوه البنك ومتعلَّم عليها.</p></fieldset>
+    <fieldset><legend>كام سؤال؟</legend><div class="ch" id="cnt">
+      <label><input type="radio" name="n" id="n10" value="10">10 أسئلة</label>
+      <label><input type="radio" name="n" id="n25" value="20" checked>20، زي الميدترم</label>
+      <label><input type="radio" name="n" id="nall" value="999">كل الأسئلة</label></div></fieldset>
+    <div><button id="begin">ابدأ الامتحان</button><p class="err" id="err" role="alert"></p></div>
+  </div>
+</main>
+
+<style>
+#exam{min-height:100vh;display:flex;flex-direction:column}
+.top{background:var(--soft);padding-block:12px}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px}
+.top b{font-size:18px}.top span{color:var(--mute);font-variant-numeric:tabular-nums}
+.pb{height:8px;background:var(--line)}.pb i{display:block;height:100%;background:var(--ol);transition:width .2s}
+#q{flex:1;padding-block:30px;width:100%}
+#qt{font:600 clamp(21px,4.6vw,27px)/1.6 'IBM Plex Sans Arabic',Tahoma,sans-serif;outline:0}
+.topic{color:var(--ol);font-weight:700;margin-bottom:6px}
+#ops{display:grid;gap:12px;margin-top:26px}
+#ops.tf{grid-template-columns:1fr 1fr}
+#ops button{min-height:60px;text-align:start;display:flex;gap:12px;align-items:center;font-size:18px;border-color:var(--line);border-radius:12px}
+#ops.tf button{justify-content:center;min-height:96px;font-size:24px;font-weight:700}
+#ops button:hover{border-color:var(--ink)}
+#ops button[aria-pressed=true]{background:var(--lime);border-color:var(--dk);color:var(--dk)}
+#ops svg{width:28px;height:28px;flex:none}
+.bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding-block:12px calc(12px + env(safe-area-inset-bottom,0px))}
+.bar .wrap{display:flex;gap:10px;justify-content:space-between}
+.bar button{flex:1;max-width:220px}
+details{margin-top:30px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px;color:var(--mute)}
+summary::before{content:"+";font-weight:700;font-size:20px}details[open] summary::before{content:"−"}
+#map{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:7px}
+#map button{padding:0;border:1.5px solid var(--line);border-radius:8px}
+#map .d{background:var(--ol);border-color:var(--ol);color:var(--bg)}
+#map [aria-current]{outline:3px solid var(--ink);outline-offset:1px}
+#conf{background:var(--soft);border-radius:12px;padding:16px 18px;margin-top:24px}
+#conf div{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+</style>
+<main id="exam" hidden>
+  <div class="top"><div class="wrap"><b id="pos"></b><span id="done"></span></div></div>
+  <div class="pb"><i id="fill"></i></div>
+  <div class="wrap" id="q">
+    <p class="topic" id="tp"></p>
+    <h2 id="qt" tabindex="-1"></h2>
+    <div id="ops"></div>
+    <div id="conf" hidden><b id="ctext"></b><div><button class="go" id="cyes">سلّم الورقة</button><button id="cno">أرجع أكمّل</button></div></div>
+    <details><summary>كل الأسئلة</summary><div id="map"></div></details>
+  </div>
+  <div class="bar"><div class="wrap"><button id="prev">السابق</button><button id="next" class="go">التالي</button></div></div>
+</main>
+
+<style>
+#res{padding-bottom:50px}
+.score{background:var(--lime);color:var(--dk);padding-block:34px 30px}
+.score h1{font-size:clamp(38px,9vw,62px);outline:0}
+.score p{margin-top:8px;font-weight:600;font-size:18px}
+#tray{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+#tray svg{width:40px;height:32px;display:block}
+.key{font-size:15px!important;font-weight:500!important}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.score button{--ink:#20260f;--bg:#fff;border-color:#20260f}
+#res h2{font-size:32px;margin:34px 0 14px}
+.tb{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.6em;gap:6px 12px;align-items:center}
+.tb div{height:18px;background:var(--soft);border-radius:4px;overflow:hidden}.tb i{display:block;height:100%;background:var(--ol)}
+.tb span{font-variant-numeric:tabular-nums;text-align:end}
+.fix{list-style:none;padding:0}
+.fix li{padding-block:18px;border-top:1px solid var(--line)}
+.fix li:first-child{border-top:2px solid var(--ink)}
+.fix .qq{font-weight:600;font-size:18px}
+.fix dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;margin:10px 0 0}
+.fix dt{color:var(--mute)}.fix dd{margin:0;font-weight:700}
+.bad{color:var(--red)}.good{color:var(--blue)}
+.why{background:var(--soft);border-radius:10px;padding:10px 14px;margin-top:12px}
+.why small{display:block;font-size:15px;color:var(--mute);margin-top:2px}
+.note{color:var(--mute);font-size:15px;margin-top:30px}
+</style>
+<main id="res" hidden>
+  <div class="score"><div class="wrap">
+    <h1 id="head" tabindex="-1"></h1><p id="sub"></p>
+    <ul id="tray"></ul><p class="key" id="key"></p>
+    <div class="acts"><button class="go" id="again">امتحان جديد</button><button id="redo">امتحن في الغلطات بس</button></div>
+  </div></div>
+  <div class="wrap">
+    <section id="weak"><h2>مستواك في كل جزء</h2><div class="tb" id="tb"></div></section>
+    <section id="fixs"><h2>تصحيح الغلطات</h2><ol class="fix" id="fix"></ol></section>
+    <details><summary>الأسئلة اللي جاوبتها صح</summary><ol class="fix" id="ok"></ol></details>
+    <p class="note">أرقام الصفحات من ملف «الزتونة في أساسيات الحاسب ونظم التشغيل» (70 صفحة). الإجابات من الكتاب وقواعد المادة، مش من نموذج إجابة رسمي.</p>
+  </div>
+</main>
+
+<script>
+{
+const CH={1:'مقدمة الحاسب',2:'تاريخ وأنواع نظم التشغيل',3:'هيكل نظم التشغيل',4:'العمليات',5:'الخيوط',6:'جدولة المعالج',7:'الجمود'};
+const W={1:.22,2:.12,3:.18,4:.2,5:.1,6:.14,7:.04};
+// [الفصل, المجموعة, السؤال, الاختيارات أو 0 لصح وغلط, الإجابة (1 صح، 0 غلط، أو رقم الاختيار), السبب, الصفحة]
+const Q=[
+[1, "def", "جهاز إلكتروني يستقبل البيانات ويخزنها ويعالجها وفقًا لسلسلة تعليمات ثم يخرج النتائج هو:", ["المعالج الدقيق", "الحاسب الآلي", "نظام التشغيل", "الذاكرة العشوائية"], 1, "ده تعريف الحاسب الآلي بالحرف.", 3],
+[1, "eniac", "أول حاسب إلكتروني رقمي (1943 إلى 1946) هو:", ["Mark I", "ENIAC", "IBM 701", "Apple 1"], 1, "ENIAC أول حاسب إلكتروني رقمي، و Mark I أول حاسبة أوتوماتيكية.", 3],
+[1, "eniacw", "وزن حاسب ENIAC حوالي:", ["5 أطنان", "15 طنًا", "30 طنًا", "100 طن"], 2, "30 طن، و 18 ألف صمام، ومساحته 500 م².", 3],
+[1, "mark", "أول حاسبة رقمية أوتوماتيكية (1944، هارفارد مع IBM):", ["ENIAC", "Mark I", "آلة باسكال", "العداد"], 1, "Mark I سنة 1944.", 3],
+[1, "pascal", "آلة باسكال (1642) كانت تقدر:", ["تجمع وتطرح فقط", "تضرب وتقسم فقط", "تخزن البرامج", "تقرأ البطاقات المثقبة"], 0, "آلة بالتروس بتجمع وتطرح بس.", 3],
+[1, "card", "البطاقات المثقبة (1889) خلت شغل التعداد اللي كان بياخد 7 سنين يخلص في:", ["6 شهور", "6 أسابيع", "سنة", "6 أيام"], 1, "من 7 سنين لـ 6 أسابيع.", 3],
+[1, "g1", "حواسب الجيل الأول اعتمدت على:", ["الترانزستور", "الصمامات المفرغة", "الدوائر المتكاملة", "المعالج الدقيق"], 1, "الجيل الأول = الصمامات المفرغة وأنابيب أشعة الكاثود.", 6],
+[1, "g1l", "لغة الجيل الأول المكونة من 0 و 1:", ["التجميع", "لغة الآلة", "Fortran", "Cobol"], 1, "لغة الآلة. التجميع ظهرت في الجيل الثاني.", 6],
+[1, "g2", "الجيل الثاني استبدل الصمامات المفرغة بـ:", ["الترانزستور", "الدوائر المتكاملة", "المعالج الدقيق", "الذكاء الاصطناعي"], 0, "الترانزستور من أشباه الموصلات.", 6],
+[1, "g2f", "عبارة غلط عن الجيل الثاني:", ["يعتمد على الترانزستور", "ظهرت فيه لغة التجميع", "ظهرت فيه Fortran و Cobol", "يعتمد على الصمامات المفرغة"], 3, "الصمامات المفرغة للجيل الأول (سؤال السنة اللي فاتت).", 6],
+[1, "g3", "الدوائر المتكاملة IC والمشاركة الزمنية ظهرت في الجيل:", ["الأول", "الثاني", "الثالث", "الرابع"], 2, "الثالث: IC على السيليكون، Time Sharing، والشبكات.", 6],
+[1, "g4", "الحاسب الشخصي PC ظهر مع الجيل:", ["الثاني", "الثالث", "الرابع", "الخامس"], 2, "الرابع: المعالج الدقيق.", 6],
+[1, "ram", "الذاكرة اللي بتفقد بياناتها لما الكهربا تقطع:", ["ROM", "RAM", "القرص الصلب", "الأقراص الضوئية"], 1, "RAM مؤقتة.", 8],
+[1, "rom", "الذاكرة الدائمة اللي فيها BIOS:", ["RAM", "Cache", "ROM", "Registers"], 2, "ROM للقراءة فقط وما بتتمسحش.", 8],
+[1, "cache", "ذاكرة أسرع من RAM وتقلل وقت المعالج:", ["ROM", "Cache", "Virtual memory", "القرص الصلب"], 1, "Cache (سؤال السنة اللي فاتت).", 8],
+[1, "vm", "جزء من القرص الصلب يستخدم كذاكرة:", ["Cache", "ROM", "Virtual memory", "Registers"], 2, "الذاكرة التخيلية (سؤال السنة اللي فاتت).", 8],
+[1, "cpu", "الوحدة اللي بتتحكم في سير الأوامر وتنفذها:", ["RAM", "CPU", "الطابعة", "الماسح الضوئي"], 1, "المعالج المركزي هو العقل.", 7],
+[1, "cpu2", "المعالج المركزي يتكون من:", ["CU و ALU و Registers", "RAM و ROM", "الشاشة ولوحة المفاتيح", "القرص الصلب و Cache"], 0, "وحدة التحكم ووحدة الحساب والمنطق والمسجلات.", 7],
+[1, "out", "من وحدات الإخراج:", ["لوحة المفاتيح", "الماوس", "الطابعة", "الماسح الضوئي"], 2, "الطابعة بتطلع النتايج، والباقي إدخال.", 7],
+[1, "mb", "اللوحة اللي بيتركب عليها المعالج والذاكرة:", ["Motherboard", "Hard disk", "Keyboard", "Monitor"], 0, "اللوحة الأم (سؤال السنة اللي فاتت).", 7],
+[1, "byte", "البايت = :", ["4 بت", "8 بت", "16 بت", "32 بت"], 1, "Byte = 8 Bit.", 7],
+[1, "256", "البايت يقدر يمثل كام رمز؟", ["8", "16", "128", "256"], 3, "2⁸ = 256.", 7],
+[1, "bit", "أصغر وحدة لتمثيل البيانات:", ["Byte", "Bit", "Word", "KB"], 1, "البت: 0 أو 1.", 7],
+[1, "hz", "سرعة المعالج بتتقاس بـ:", ["البايت", "الهرتز", "البكسل", "الوات"], 1, "ميجاهرتز وجيجاهرتز.", 7],
+[1, "word", "كل ما طول الكلمة زاد (من 8 لـ 64 بت) سرعة المعالج:", ["تقل", "تفضل ثابتة", "تزيد", "تتوقف على الشاشة"], 2, "طول الكلمة أكبر = سرعة أعلى.", 7],
+[1, "os1", "الجهاز ما يقدرش يشتغل من غير:", ["برنامج الرسام", "نظام التشغيل", "الإنترنت", "الطابعة"], 1, "سؤال السنة اللي فاتت.", 10],
+[1, "sw3", "أنواع البرمجيات الثلاثة:", ["نظام التشغيل، لغات البرمجة، البرامج التطبيقية", "RAM و ROM و Cache", "الإدخال، المعالجة، الإخراج", "CLI و GUI و ZUI"], 0, "دي الأنواع الرئيسية في الكتاب.", 10],
+[1, "osdef", "مجموعة البرامج الأساسية اللي بتدير الحاسب وتكون وسيط بين المستخدم والجهاز:", ["البرامج التطبيقية", "لغات البرمجة", "نظام التشغيل", "برامج الخدمات"], 2, "نظام التشغيل (سؤال السنة اللي فاتت).", 10],
+[1, "dos", "نظام تشغيل بتكتب فيه أوامر نصية:", ["Windows", "MS-DOS", "Android", "Mac OS"], 1, "MS-DOS نصي، و Windows رسومي.", 10],
+[1, "hyb", "حاسب يجمع بين التناظري والرقمي:", ["Micro", "Mainframe", "Hybrid", "Super"], 2, "الهجين Hybrid (سؤال السنة اللي فاتت).", 10],
+[2, "iocs", "مكتبة IOCS في الأربعينات كانت:", ["أول لغة برمجة", "نواة نظم التشغيل", "أول معالج", "أول شبكة"], 1, "مكتبة الإدخال والإخراج دي كانت النواة.", 13],
+[2, "gm", "أول نظام تشغيل (1956) عملته جنرال موتورز لجهاز:", ["ENIAC", "IBM 701", "Apple", "Mark I"], 1, "IBM 701، ومعاه بدأت المعالجة بالدفعات.", 13],
+[2, "unix", "أول نظام تشغيل اتكتب بلغة أعلى من لغة الآلة:", ["MS-DOS", "UNIX", "Windows", "QDOS"], 1, "UNIX اتكتب بلغة C في معامل Bell.", 13],
+[2, "dos2", "بيل جيتس اشترى QDOS من تيم باترسون وبقى:", ["Windows", "MS-DOS", "UNIX", "Linux"], 1, "MS-DOS.", 13],
+[2, "rt", "نظام لازم يرد في وقت محدد ومضمون (زي الأجهزة الطبية):", ["Batch", "Time Sharing", "Real-Time", "Distributed"], 2, "الوقت الحقيقي.", 13],
+[2, "mp", "كذا برنامج في الذاكرة، ولما واحد يستنى I/O المعالج يشغل غيره:", ["Batch", "Multiprogramming", "Embedded", "Real-Time"], 1, "تعدد البرامج.", 13],
+[2, "emb", "نظام تشغيل جوه غسالة أو عربية:", ["Embedded", "Distributed", "Batch", "Time Sharing"], 0, "المدمج.", 13],
+[3, "serv", "من خدمات نظام التشغيل اللي بتساعد المستخدم:", ["المحاسبة Accounting", "تخصيص الموارد", "اكتشاف الأخطاء", "الحماية فقط"], 2, "اكتشاف الأخطاء خدمة للمستخدم. المحاسبة وتخصيص الموارد خدمات كفاءة.", 16],
+[3, "shell", "البرنامج اللي بيستقبل أوامر المستخدم ويفسرها:", ["Kernel", "Shell", "Compiler", "Loader"], 1, "المفسر Shell، زي Bash.", 16],
+[3, "zui", "واجهة بتكبر وتصغر زي Google Maps:", ["CLI", "GUI", "ZUI", "API"], 2, "Zooming UI.", 16],
+[3, "scall", "الآلية اللي البرنامج بيطلب بيها خدمة من نظام التشغيل:", ["API", "System call", "Interrupt vector", "Shell"], 1, "استدعاء النظام، وبينقل من User mode لـ Kernel mode.", 18],
+[3, "param", "أفضل طريقة لتمرير البارامترات لنظام التشغيل:", ["المسجلات", "المكدس", "جدول (بلوك) في الذاكرة وعنوانه في مسجل", "لا شيء مما سبق"], 2, "من غير حد للعدد أو الطول.", 18],
+[3, "reg", "أسرع طريقة لتمرير البارامترات بس عددها محدود:", ["المسجلات", "المكدس", "الجدول", "الملفات"], 0, "المسجلات.", 18],
+[3, "api", "من أمثلة API:", ["Win32 و POSIX و Java API", "BIOS و ROM", "FCFS و SJF", "CLI و GUI"], 0, "دي أشهر 3.", 18],
+[3, "whyapi", "ليه المبرمج بيستخدم API بدل System call مباشرة؟", ["أسرع دائمًا", "قابلية النقل والبساطة", "عشان يقفل الجهاز", "عشان يلغي النواة"], 1, "البرنامج يتنقل لأي جهاز بنفس الـ API، وأسهل.", 18],
+[3, "mono", "التركيب اللي التعامل جواه رخيص لكنه صعب الصيانة وغير موثوق:", ["Layered", "Monolithic", "Microkernel", "Modules"], 1, "المتجانس.", 21],
+[3, "micro", "التركيب اللي فيه النواة فيها الأساسيات بس والباقي بيتواصل بالرسائل:", ["Monolithic", "Layered", "Microkernel", "Batch"], 2, "النواة المصغرة: موثوقة وآمنة بس الاتصال مكلف.", 21],
+[3, "lay", "في التركيب الطبقي، الطبقة 0 هي:", ["واجهة المستخدم", "Hardware", "النواة", "التطبيقات"], 1, "الطبقة 0 الأجهزة، والطبقة N واجهة المستخدم.", 21],
+[3, "modl", "التركيب الأحدث، زي الطبقات بس أمرن:", ["Modules", "Monolithic", "Batch", "Microkernel"], 0, "الوحدات Modules.", 21],
+[3, "vmach", "تشغيل كذا نظام تشغيل على جهاز واحد ومعزولين عن بعض:", ["Microkernel", "الآلة الافتراضية VM", "Multiprogramming", "SYSGEN"], 1, "زي JVM.", 21],
+[3, "sysgen", "البرنامج اللي بيجهز نظام التشغيل لجهاز معين ويسأل عن نوع المعالج وحجم الذاكرة:", ["Booting", "SYSGEN", "Shell", "Loader"], 1, "توليد النظام.", 21],
+[4, "proc", "العملية Process هي:", ["ملف على القرص", "برنامج في حالة تنفيذ", "جزء من الذاكرة", "جهاز إدخال"], 1, "البرنامج ملف خامل، والعملية برنامج شغال.", 23],
+[4, "run1", "عدد العمليات في حالة Running على معالج واحد في نفس اللحظة:", ["واحدة بس", "اتنين", "أي عدد", "صفر دائمًا"], 0, "واحدة بس، لكن Ready و Waiting ممكن كتير.", 24],
+[4, "wr", "لما العملية تطلب I/O بتنقل من Running إلى:", ["Ready", "Waiting", "New", "Terminated"], 1, "تستنى الحدث.", 24],
+[4, "tout", "لما الوقت المخصص للعملية يخلص (مقاطعة) بتنقل من Running إلى:", ["Waiting", "Ready", "Terminated", "New"], 1, "ترجع الطابور الجاهز.", 24],
+[4, "w2r", "بعد ما الـ I/O يخلص، العملية تنقل من Waiting إلى:", ["Running", "Ready", "New", "Terminated"], 1, "Ready مش Running على طول.", 24],
+[4, "pcb", "البطاقة اللي فيها حالة العملية و PC والمسجلات:", ["PCB", "API", "IPC", "TLB"], 0, "Process Control Block.", 25],
+[4, "long", "المجدول اللي بيقرر مين يدخل الذاكرة (الطابور الجاهز):", ["قصير المدى", "طويل المدى", "متوسط المدى", "المرسل"], 1, "Long-term.", 26],
+[4, "short", "المجدول الأسرع اللي بيختار مين ياخد المعالج:", ["طويل المدى", "قصير المدى", "متوسط المدى", "SYSGEN"], 1, "Short-term.", 26],
+[4, "swap", "الـ Swapping (إخراج العملية من الذاكرة وإرجاعها بعدين) شغل المجدول:", ["طويل المدى", "قصير المدى", "متوسط المدى", "المرسل"], 2, "Medium-term.", 26],
+[4, "iob", "عملية أغلب وقتها في الإدخال والإخراج ودفعاتها على المعالج قصيرة:", ["CPU-bound", "I/O-bound", "Zombie", "Kernel"], 1, "I/O-bound.", 26],
+[4, "ctx", "حفظ حالة عملية وتحميل حالة عملية تانية اسمه:", ["Swapping", "Context switch", "Booting", "Spooling"], 1, "تبديل السياق، ووقته Overhead.", 27],
+[4, "fork", "الأمر اللي بينشئ عملية جديدة في Unix:", ["exec()", "fork()", "wait()", "exit()"], 1, "fork() بيعمل ابن.", 28],
+[4, "exec", "الأمر اللي بيحمل برنامج جديد مكان كود العملية:", ["fork()", "exec()", "wait()", "kill"], 1, "exec().", 28],
+[4, "term", "القسمة على صفر بتنهي العملية بسبب:", ["خروج طبيعي", "خطأ فادح Fatal error", "قتلها بعملية أخرى", "انتهاء الوقت"], 1, "أمر ممنوع = خطأ فادح.", 28],
+[4, "shm", "أسرع طريقة اتصال بين العمليات:", ["تبادل الرسائل", "الذاكرة المشتركة", "صندوق البريد", "الملفات"], 1, "الذاكرة المشتركة.", 29],
+[4, "mbox", "في الاتصال غير المباشر الرسائل بتتحط في:", ["Mailbox", "PCB", "Register", "Stack"], 0, "صندوق البريد.", 29],
+[4, "block", "الاتصال اللي المرسل فيه يستنى لحد ما الرسالة توصل:", ["غير المحظور", "المحظور Blocking", "غير المحدود", "غير المتزامن"], 1, "آمن بس أبطأ.", 29],
+[4, "rdv", "لما سعة المخزن المؤقت صفر والمرسل يستنى المستقبل، الحالة اسمها:", ["Rendezvous", "Deadlock", "Starvation", "Aging"], 0, "الملتقى.", 29],
+[4, "indep", "العملية اللي ما بتأثرش ولا بتتأثر بغيرها:", ["متعاونة", "مستقلة", "ابن", "أب"], 1, "Independent.", 29],
+[5, "thr", "الخيط Thread هو:", ["برنامج على القرص", "مسار تنفيذ واحد داخل العملية", "نظام تشغيل صغير", "جهاز إدخال"], 1, "وحدة تنفيذ داخل العملية.", 31],
+[5, "own", "حاجة خاصة بكل خيط (مش مشتركة):", ["الكود", "البيانات", "الملفات", "المكدس Stack"], 3, "الخاص: ID و PC و Registers و Stack.", 31],
+[5, "shared", "الخيوط في نفس العملية بتتشارك في:", ["المكدس", "المسجلات", "الكود والبيانات والملفات", "عداد البرنامج"], 2, "المشترك: Code و Data و Files.", 31],
+[5, "cheap", "مقارنة بالعمليات، إنشاء الخيوط:", ["أبطأ وأغلى", "أسرع وأرخص", "نفس التكلفة", "مستحيل"], 1, "إنشاء العملية أبطأ 30 مرة في بعض الأنظمة.", 32],
+[5, "resp", "تسجل دخول الإيميل والصفحة لسه بتحمل صور. دي ميزة:", ["الاستجابة Responsiveness", "الاقتصاد", "الأمان", "المحاسبة"], 0, "الاستجابة.", 32],
+[5, "m1", "النموذج اللي ما فيهوش توازي حقيقي (خيط واحد بس يدخل النواة):", ["One-to-One", "Many-to-One", "Many-to-Many", "Two-level"], 1, "Many-to-One.", 34],
+[5, "best", "أفضل نموذج لتعدد الخيوط:", ["Many-to-One", "One-to-One", "Many-to-Many", "One-to-Many"], 2, "Many-to-Many.", 34],
+[5, "o2o", "النموذج المستخدم في Linux و Windows:", ["Many-to-One", "One-to-One", "Many-to-Many", "Two-level"], 1, "One-to-One.", 34],
+[5, "ult", "لو خيط مستخدم عمل System call بيوقف، في خيوط المستخدم:", ["النواة تشغل خيط تاني", "العملية كلها توقف", "الجهاز يعمل Restart", "مفيش تأثير"], 1, "ده عيب خيوط المستخدم.", 33],
+[5, "win32", "مكتبة خيوط على مستوى النواة متاحة في Windows:", ["Pthreads", "Win32", "Java", "POSIX"], 1, "Win32.", 33],
+[5, "defer", "الإلغاء اللي الخيط فيه يخلص شغله الأول:", ["Asynchronous", "Deferred", "Immediate", "Kill"], 1, "المؤجل، عشان الملفات ما تبوظش.", 31],
+[5, "pool", "عدد محدد من الخيوط بيتعمل من البداية ويستنى الطلبات:", ["Thread pool", "Process tree", "PCB", "Mailbox"], 0, "مجمع الخيوط.", 31],
+[6, "disp", "الوحدة اللي بتنفذ قرار المجدول وتدي العملية للمعالج:", ["Dispatcher", "Shell", "Loader", "Compiler"], 0, "المرسل.", 37],
+[6, "npre", "الجدولة اللي العملية فيها ما تسيبش المعالج إلا لما تخلص أو تستنى:", ["الإجهاضية", "غير الإجهاضية (التعاونية)", "RR", "SRTF"], 1, "Non-preemptive.", 37],
+[6, "tat", "الوقت من وصول العملية لحد ما تخلص:", ["Waiting", "Response", "Turnaround", "Throughput"], 2, "الوقت الدوري.", 38],
+[6, "thru", "عدد العمليات اللي بتخلص في وحدة الزمن:", ["Throughput", "Utilization", "Waiting", "Response"], 0, "الإنتاجية.", 38],
+[6, "wform", "وقت الانتظار = :", ["الانتهاء − الوصول", "Turnaround − وقت التنفيذ", "أول تشغيل − الوصول", "التنفيذ − الوصول"], 1, "Waiting = Turnaround − Burst.", 38],
+[6, "sjf", "الخوارزمية اللي بتدي أقل متوسط وقت انتظار:", ["FCFS", "SJF", "RR", "Priority"], 1, "SJF (والإجهاضية منها SRTF هي الأمثل).", 40],
+[6, "convoy", "تأثير القافلة Convoy effect عيب في:", ["FCFS", "RR", "SRTF", "MLFQ"], 0, "القصيرة تستنى ورا الطويلة.", 39],
+[6, "aging", "حل مشكلة المجاعة في جدولة الأولوية:", ["التعمير Aging", "زيادة الـ Quantum", "FCFS", "Swapping"], 0, "أولوية العملية تزيد كل ما تستنى.", 42],
+[6, "rrpre", "Round Robin هي:", ["FCFS غير إجهاضية", "FCFS مع Quantum (إجهاضية)", "SJF", "الأولوية"], 1, "كل عملية تاخد شريحة وقت.", 43],
+[6, "bigq", "لو الـ Quantum في RR كبير جدًا، الخوارزمية تبقى:", ["SJF", "FCFS", "Priority", "SRTF"], 1, "كل عملية تخلص في دورها = FCFS.", 43],
+[6, "smallq", "لو الـ Quantum صغير جدًا:", ["FCFS", "الوقت يضيع في تبديل السياق", "مفيش انتظار", "مجاعة"], 1, "Overhead.", 43],
+[6, "fcfsx", "FCFS: P1=24، P2=3، P3=3 (كلهم عند 0 بالترتيب ده). متوسط وقت الانتظار:", ["3", "17", "27", "10"], 1, "(0 + 24 + 27) ÷ 3 = 17.", 39],
+[6, "sjfx", "SJF غير إجهاضية: P1=6، P2=8، P3=7، P4=3 (كلهم عند 0). متوسط الانتظار:", ["7", "10.25", "6", "8"], 0, "P4 ثم P1 ثم P3 ثم P2: (3 + 16 + 9 + 0) ÷ 4 = 7.", 40],
+[6, "rrx", "RR بـ Quantum = 4: P1=24، P2=3، P3=3 (عند 0). متوسط الانتظار:", ["17", "5.67", "3", "7"], 1, "(6 + 4 + 7) ÷ 3 = 5.67.", 43],
+[6, "srtfx", "SRTF: الوصول 0، 1، 2، 3 والتنفيذ 8، 4، 9، 5. متوسط الانتظار:", ["6.5", "7.75", "13", "5"], 0, "(9 + 0 + 15 + 2) ÷ 4 = 6.5.", 41],
+[6, "mlfq", "الخوارزمية اللي العملية فيها تقدر تنقل بين الطوابير:", ["Multilevel Queue", "Multilevel Feedback Queue", "FCFS", "SJF"], 1, "MLFQ.", 44],
+[6, "coop", "لو الجدولة بتحصل بس لما العملية تروح Waiting أو تنتهي، يبقى النظام:", ["إجهاضي", "تعاوني (غير إجهاضي)", "RR", "Real-Time"], 1, "الحالتين 1 و 4 = تعاوني.", 37],
+[7, "banker", "خوارزمية لتجنب الجمود:", ["FCFS", "Banker", "RR", "SJF"], 1, "المصرفي.", 48],
+[7, "circ", "شرط الجمود اللي فيه دايرة مقفولة من العمليات المستنية:", ["Mutual exclusion", "Hold and wait", "No preemption", "Circular wait"], 3, "الانتظار الدائري.", 48],
+[7, "hold", "العملية ماسكة مورد ومستنية مورد تاني. ده شرط:", ["Hold and wait", "Mutual exclusion", "No preemption", "Circular wait"], 0, "الحجز والانتظار.", 48],
+[7, "prev", "الطريقة اللي بتكسر شرط من شروط الجمود الأربعة:", ["التجاهل", "المنع Prevention", "الكشف", "التجنب"], 1, "Prevention.", 48],
+[7, "npr", "مثال لمورد ما ينفعش ناخده من العملية (Non-preemptable):", ["الذاكرة", "الطابعة", "المسجلات", "الـ Cache"], 1, "الطابعة.", 48],
+[1, "tf1", "ENIAC أول حاسب إلكتروني رقمي.", 0, 1, "صح.", 3],
+[1, "tf2", "RAM ذاكرة دائمة ما بتتمسحش.", 0, 0, "غلط: RAM مؤقتة، و ROM هي الدائمة.", 8],
+[1, "tf3", "الجيل الثاني اعتمد على الصمامات المفرغة.", 0, 0, "غلط: على الترانزستور.", 6],
+[1, "tf4", "Cache أسرع من RAM.", 0, 1, "صح.", 8],
+[1, "tf5", "Byte = 8 Bit ويمثل 256 رمز.", 0, 1, "صح.", 7],
+[1, "tf6", "البرنامج المعمول لـ Windows يشتغل على MS-DOS عادي.", 0, 0, "غلط: البرامج ما بتشتغلش على نظام تشغيل تاني.", 10],
+[2, "tf7", "UNIX اتكتب بلغة C في معامل Bell.", 0, 1, "صح.", 13],
+[3, "tf8", "نقل البارامترات بالمسجلات هو الأفضل لأنه بلا حد.", 0, 0, "غلط: المسجلات الأسرع بس عددها محدود، والأفضل الجدول في الذاكرة.", 18],
+[3, "tf9", "أمر API واحد ممكن يحتاج مئات من System calls.", 0, 1, "صح.", 18],
+[3, "tf10", "Microkernel أكثر موثوقية وأمانًا، لكن الاتصال فيه مكلف.", 0, 1, "صح.", 21],
+[3, "tf11", "التركيب المتجانس Monolithic سهل في الصيانة.", 0, 0, "غلط: صعب يتفهم ويتعدل ويتصان.", 21],
+[4, "tf12", "ممكن أكتر من عملية تكون Running على معالج واحد في نفس اللحظة.", 0, 0, "غلط: واحدة بس لكل معالج.", 24],
+[4, "tf13", "العملية بعد ما الـ I/O يخلص ترجع Running على طول.", 0, 0, "غلط: ترجع Ready.", 24],
+[4, "tf14", "المجدول قصير المدى هو الأسرع.", 0, 1, "صح.", 26],
+[4, "tf15", "تبديل السياق وقت ضايع Overhead.", 0, 1, "صح.", 27],
+[4, "tf16", "الذاكرة المشتركة أبطأ من تبادل الرسائل.", 0, 0, "غلط: الذاكرة المشتركة أسرع.", 29],
+[4, "tf17", "في الاتصال المحظور Blocking المرسل يستنى لحد ما الرسالة توصل.", 0, 1, "صح.", 29],
+[5, "tf18", "الخيوط في نفس العملية بتتشارك المكدس Stack.", 0, 0, "غلط: كل خيط ليه Stack خاص.", 31],
+[5, "tf19", "إنشاء الخيوط أرخص من إنشاء العمليات.", 0, 1, "صح.", 32],
+[5, "tf20", "Many-to-One بتدي توازي حقيقي على كذا معالج.", 0, 0, "غلط: خيط واحد بس يدخل النواة في المرة.", 34],
+[5, "tf21", "مفيش خيط من غير عملية.", 0, 1, "صح.", 32],
+[6, "tf22", "الجدولة التعاونية تقدر تطلع العملية من المعالج بالعافية.", 0, 0, "غلط: ده الإجهاضي.", 37],
+[6, "tf23", "SJF بتدي أقل متوسط انتظار.", 0, 1, "صح.", 40],
+[6, "tf24", "التعمير Aging بيحل المجاعة.", 0, 1, "صح.", 42],
+[6, "tf25", "FCFS إجهاضية.", 0, 0, "غلط: غير إجهاضية.", 39],
+[6, "tf26", "RR بـ Quantum كبير جدًا تبقى FCFS.", 0, 1, "صح.", 43],
+[6, "tf27", "في Multilevel Queue العملية تقدر تنقل بين الطوابير.", 0, 0, "غلط: ده في MLFQ بس.", 44],
+[7, "tf28", "شروط الجمود الأربعة ضرورية لكنها مش كافية.", 0, 1, "صح.", 48],
+[1, "mt_alu", "أي وحدة تتولى تنفيذ العمليات الحسابية والمنطقية؟ <small class=\"mt\">ميدترم 1</small>", ["CPU", "ALU", "API", "NO answer"], 1, "ALU = وحدة الحساب والمنطق، جزء من الـ CPU.", 7],
+[3, "mt_lay", "من مزايا التركيب الطبقي لنظام التشغيل: <small class=\"mt\">ميدترم 1</small>", ["تسهيل الصيانة", "جعل كل الوظائف في طبقة واحدة", "المواظبة", "ليس كل ما سبق"], 0, "كل طبقة تتصلح لوحدها.", 21],
+[3, "mt_vm", "المقصود بالآلة الافتراضية: <small class=\"mt\">ميدترم 1</small>", ["نوع من الذاكرة الرئيسية", "نوع من الذاكرة الثانوية", "نوع من الذاكرة الافتراضية", "برنامج يسمح بتشغيل أنظمة تشغيل افتراضية متعددة على جهاز واحد"], 3, "كذا نظام على جهاز واحد.", 21],
+[2, "mt_tcp", "البروتوكول المستخدم في التواصل ونقل البيانات (ظهر في السبعينات): <small class=\"mt\">ميدترم 1</small>", ["NCT", "PCT", "CPT", "TCP"], 3, "TCP/IP.", 13],
+[2, "mt_ios", "نظام التشغيل iOS بيستخدم في: <small class=\"mt\">ميدترم 1</small>", ["iPhone", "Samsung", "PC", "Lap"], 0, "iOS بتاع Apple.", 13],
+[2, "mt_unix", "نظام التشغيل المرتبط بتطور السبعينات: <small class=\"mt\">ميدترم 1</small>", ["DOS", "UNIX", "LINX", "IOS"], 1, "UNIX اتكتب بلغة C في السبعينات.", 13],
+[2, "mt_osdef", "المقصود بنظام التشغيل: <small class=\"mt\">ميدترم 1</small>", ["برنامج لإدارة موارد الحاسب وتوفير بيئة لتشغيل البرامج", "برنامج حساب موارد الحاسب", "برنامج لصيانة موارد الحاسب", "ليس كل ما سبق"], 0, "إدارة الموارد + بيئة لتشغيل البرامج.", 13],
+[3, "mt_shell", "واجهة مستخدم نظام التشغيل User operating system interface تكون: <small class=\"mt\">ميدترم 1</small>", ["bourne", "korn", "bash", "shell"], 3, "الـ Shell هو الواجهة، و bourne و korn و bash أنواع منه.", 16],
+[3, "mt_file", "إدارة الملفات هي المسؤولة عن خلق وحذف وإعادة تسمية الملفات. <small class=\"mt\">ميدترم 1</small>", 0, 1, "صح، من برامج النظام.", 16],
+[2, "mt_mp", "Multiprogramming تعرف على أنها: <small class=\"mt\">ميدترم 1</small>", ["إتاحة معالجة أكثر من وظيفة والاستفادة من وقت انتظار المعالج", "تشغيل برنامج واحد فقط دائمًا", "تقسيم الشاشة إلى نوافذ", "ليس كل ما سبق"], 0, "المعالج يشغل غيره وقت الانتظار.", 13],
+[3, "mt_msg", "الـ Microkernel يساعد على الاتصال بين مساحة المستخدم والنواة عن طريق: <small class=\"mt\">ميدترم 1</small>", ["تمرير الرسائل", "تحرير الرسائل", "تقرير الرسائل", "محو الرسائل"], 0, "Message passing.", 21],
+[1, "mt_soft", "أي مما يلي يعد من المكونات البرمجية؟ <small class=\"mt\">ميدترم 1</small>", ["operating system", "CPU", "Control Unit", "كل ما سبق"], 0, "CPU و CU أجهزة Hardware.", 10],
+[2, "mt_inter", "نظام التشغيل هو برامج تساعد في التفاعل بين المستخدم والآلة. <small class=\"mt\">ميدترم 1</small>", 0, 1, "صح: وسيط.", 13],
+[3, "mt_sc", "الـ System calls بتحدث وقت معالجة برامج التشغيل. <small class=\"mt\">ميدترم 1</small>", 0, 1, "صح: البرنامج وهو شغال بيطلب خدمة من النظام.", 18],
+[3, "mt_micro", "السمة الأساسية لتركيب النواة الصغيرة Microkernel: <small class=\"mt\">ميدترم 1</small>", ["عدم وجود اتصال بين الأجزاء", "وضع جميع العمليات داخل النواة", "وضع جميع البرامج داخل النواة", "إبقاء الوظائف الأساسية فقط داخل النواة"], 3, "الأساسيات بس جوه النواة.", 21],
+[2, "mt_batch", "النظام اللي بيجمع الوظائف ويعالجها كمجموعة: <small class=\"mt\">ميدترم 1</small>", ["Batch Computing", "Time Sharing فقط", "Virtual Machine", "NOT ALL"], 0, "الدفعات.", 13],
+[1, "mt_kb", "جهاز بيستخدم لإدخال النصوص والأرقام: <small class=\"mt\">ميدترم 1</small>", ["printer", "keyboard", "mouse", "ليس كل ما سبق"], 1, "لوحة المفاتيح.", 7],
+[4, "mt_fork", "إنشاء عملية جديدة في يونكس غالبًا بأمر: <small class=\"mt\">ميدترم 2</small>", ["fork()", "delet()", "insert()", "not all"], 0, "fork().", 28],
+[4, "mt_pcb", "كتلة السيطرة على العملية PCB تمثل: <small class=\"mt\">ميدترم 2</small>", ["تراكيب بيانات في النواة تحتوي على المعلومات اللازمة لإدارة عملية معينة", "مساحة تخزين مؤقتة للملفات", "مساحة تخزين غير مؤقتة للملفات", "كل ما سبق"], 0, "الـ PCB بيانات العملية، مش تخزين ملفات.", 25],
+[4, "mt_indep", "العملية اللي لا تتأثر بالعمليات الأخرى ولا تؤثر عليها تسمى: <small class=\"mt\">ميدترم 2</small>", ["Suspended process", "un Suspended process", "do Suspended process", "not all"], 3, "اسمها Independent process، ومش موجودة في الاختيارات.", 29],
+[4, "mt_med", "دور المجدول متوسط المدى Medium-term scheduler: <small class=\"mt\">ميدترم 2</small>", ["طباعة المستندات", "توصيل الإنترنت", "توصيل الفلاشة", "إدخال وإخراج العمليات من الذاكرة الرئيسية إلى الذاكرة الثانوية"], 3, "الـ Swapping.", 26],
+[4, "mt_q", "جدول الجدولة Scheduling Queues يحتوي: <small class=\"mt\">ميدترم 2</small>", ["طوابير العمليات في حالاتها المختلفة (استعداد وانتظار)", "طوابير الأوامر", "طوابير البيانات", "ليس كل ما سبق"], 0, "Job و Ready و Device queues.", 25],
+[4, "mt_ready", "حالة الاستعداد Ready معناها: <small class=\"mt\">ميدترم 2</small>", ["العملية جاهزة للتنفيذ الفعلي في المعالج", "العملية قيد التنفيذ الفعلي في المعالج", "العملية قيد الانتظار", "ليس كل ما سبق"], 0, "جاهزة ومستنية دورها. «قيد التنفيذ» دي Running.", 24],
+[4, "mt_shm", "في الذاكرة المشتركة يتم تبادل البيانات عن طريق حجز مساحة ذاكرة مشتركة تستطيع العمليات الوصول إليها. <small class=\"mt\">ميدترم 2</small>", 0, 1, "صح.", 29],
+[4, "mt_short", "المسؤول عن اختيار العمليات الجاهزة من الذاكرة لتنفيذها سريعًا بالمعالج هو المجدول: <small class=\"mt\">ميدترم 2</small>", ["wait short-Long-term", "wait Long-term", "Long-term", "short-term"], 3, "قصير المدى.", 26],
+[4, "mt_term", "لما العملية تنتهي بنجاح أو بمشكلة بتنقل إلى حالة Running. <small class=\"mt\">ميدترم 2</small>", 0, 0, "غلط: بتنقل لـ Terminated.", 24],
+[4, "mt_cpub", "العمليات اللي بتقضي وقت طويل في الحسابات وتعتمد على المعالج تسمى: <small class=\"mt\">ميدترم 2</small>", ["I/O bound", "I/O burst", "CPU burst", "CPU bound"], 3, "CPU-bound.", 26],
+[4, "mt_mgr", "المسؤول الأول عن إدارة العمليات (إنشاء، إنهاء، جدولة): <small class=\"mt\">ميدترم 2</small>", ["Operating System", "Operating model", "Operating kernal", "NOT ALL"], 0, "نظام التشغيل.", 23],
+[4, "mt_long", "نوع الجدولة اللي بيتحكم في إدخال العمليات إلى الذاكرة: <small class=\"mt\">ميدترم 2</small>", ["Long-term scheduler", "Medium-term scheduler", "Short-term scheduler", "ليس كل ما سبق"], 0, "طويل المدى.", 26],
+[4, "mt_ctx", "تبديل السياق Context Switching يتضمن: <small class=\"mt\">ميدترم 2</small>", ["تشغيل العملية السابقة وحفظ حالتها", "تشغيل العملية الحالية وحفظ حالتها", "إيقاف العملية السابقة وحفظ حالتها", "إيقاف العملية الحالية وحفظ حالتها، ثم تحميل حالة العملية الجديدة"], 3, "إيقاف الحالية وحفظها، وتحميل الجديدة.", 27],
+[4, "mt_iob", "العمليات اللي بتقضي وقت طويل في انتظار الإدخال والإخراج تسمى: <small class=\"mt\">ميدترم 2</small>", ["I/O bound", "I/O burst", "I/O input", "I/O out"], 0, "I/O-bound.", 26],
+[4, "mt_r2w", "إمتى العملية تنقل من Running إلى Waiting؟ <small class=\"mt\">ميدترم 2</small>", ["لما تنتهي تمامًا", "لما ينفد وقتها وترجع للاستعداد", "لما البرنامج يتمسح من الهارد", "لما تطلب خدمة تحتاج انتظار حدث أو إدخال/إخراج"], 3, "طلب I/O أو حدث. خلص الوقت = ترجع Ready.", 24]
+];
+const $=i=>document.getElementById(i),KEY='zatoona-cs-1';
+let S={view:'start',ids:[],ans:{},i:0};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const lab=(q,v)=>v==null?'ما جاوبتش':q[3]?q[3][v]:v?'صح':'غلط';
+const AR=(n,one,two,few,many)=>n===1?one:n===2?two:n<=10?n+' '+few:n+' '+many;
+const IC=['<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 6L22 22M22 6L6 22" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>','<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 15L11 21L23 7" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'];
+
+function pick(chs,n){
+  const pool=shuf(Q.map((q,i)=>i).filter(i=>chs.includes(Q[i][0])));
+  if(n>=pool.length)return pool;
+  const tot=chs.reduce((a,c)=>a+W[c],0),out=[],used=new Set,by={};
+  const take=i=>{out.push(i);used.add(Q[i][0]+Q[i][1])};
+  for(const c of [...chs].sort((a,b)=>W[a]-W[b])){const want=Math.max(1,Math.round(n*W[c]/tot));by[c]=0;
+    for(const i of pool)if(by[c]<want&&out.length<n&&Q[i][0]===c&&!used.has(c+Q[i][1])){take(i);by[c]++}}
+  for(const i of pool)if(out.length<n&&!used.has(Q[i][0]+Q[i][1]))take(i);
+  for(const i of pool)if(out.length<n&&!out.includes(i))out.push(i);
+  return shuf(out);
+}
+function show(v,focus){
+  S.view=v;for(const x of['start','exam','res'])$(x).hidden=x!==v;save();
+  if(v==='start')home();if(v==='exam')draw(focus);if(v==='res')result(focus);
+  if(focus)scrollTo(0,0);
+}
+function home(){
+  const open=S.ids.length&&!S.fin;$('resume').hidden=!open;
+  if(open)$('rtext').textContent='عندك امتحان مفتوح، جاوبت '+Object.keys(S.ans).length+' من '+S.ids.length;
+}
+function begin(ids){S={view:'exam',ids,ans:{},i:0,fin:false};show('exam',true)}
+function draw(focus){
+  const n=S.ids.length,id=S.ids[S.i],q=Q[id],d=Object.keys(S.ans).length;
+  $('pos').textContent='سؤال '+(S.i+1)+' من '+n;$('done').textContent='جاوبت '+d;
+  $('fill').style.width=d/n*100+'%';$('tp').textContent=(q[3]?'اختار الإجابة':'صح ولا غلط؟')+' · '+CH[q[0]];
+  $('qt').innerHTML=q[2];
+  const o=$('ops');o.className=q[3]?'':'tf';
+  o.innerHTML=q[3]?q[3].map((t,k)=>`<button data-v="${k}" aria-pressed="${S.ans[id]===k}"><b>${'أبجد'[k]}</b>${t}</button>`).join(''):[1,0].map(k=>`<button data-v="${k}" aria-pressed="${S.ans[id]===k}">${IC[k]}${k?'صح':'غلط'}</button>`).join('');
+  $('prev').disabled=!S.i;$('next').textContent=S.i===n-1?'سلّم الورقة':'التالي';$('conf').hidden=true;
+  $('map').innerHTML=S.ids.map((x,k)=>`<button data-k="${k}" class="${x in S.ans?'d':''}" aria-label="سؤال ${k+1}${x in S.ans?'، متجاوب':''}" ${k===S.i?'aria-current="true"':''}>${k+1}</button>`).join('');
+  if(focus)$('qt').focus({preventScroll:true});
+}
+function go(k){S.i=Math.max(0,Math.min(S.ids.length-1,k));save();draw(true);scrollTo(0,0)}
+function ask(){
+  const left=S.ids.length-Object.keys(S.ans).length;
+  $('ctext').textContent=left?'لسه '+AR(left,'سؤال واحد','سؤالين','أسئلة','سؤال')+' من غير إجابة. تسلّم برضه؟':'جاوبت على كل الأسئلة. تسلّم الورقة؟';
+  $('conf').hidden=false;$('cyes').focus();$('conf').scrollIntoView({block:'center'});
+}
+const item=(id,bad)=>{const q=Q[id],a=S.ans[id];return `<li><p class="qq">${S.ids.indexOf(id)+1}. ${q[2]}</p><dl>${bad?`<dt>إجابتك</dt><dd class="bad">${lab(q,a)}</dd>`:''}<dt>الإجابة</dt><dd class="good">${lab(q,q[4])}</dd></dl><div class="why">${q[5]}<small>راجع صفحة ${q[6]} في الملف</small></div></li>`};
+const olive=c=>c===1?'<svg viewBox="-34 -27 68 54"><ellipse rx="29" ry="22" fill="#3b3fd8" transform="rotate(-20)"/><ellipse cx="17" cy="-6" rx="6" ry="8" fill="#e2462c" transform="rotate(-20 17 -6)"/></svg>':`<svg viewBox="-34 -27 68 54"><ellipse rx="27" ry="20" fill="${c===0?'#e2462c':'none'}" stroke="${c===0?'#e2462c':'#20260f'}" stroke-width="3" ${c===0?'':'stroke-dasharray="6 5"'} transform="rotate(-20)"/>${c===0?'<path d="M-9 -9L9 9M9 -9L-9 9" stroke="#fff" stroke-width="5" stroke-linecap="round"/>':''}</svg>`;
+function result(focus){
+  S.fin=true;save();
+  const st=S.ids.map(i=>S.ans[i]==null?2:S.ans[i]===Q[i][4]?1:0),n=S.ids.length,ok=st.filter(x=>x===1).length,w=st.filter(x=>x===0).length,e=n-ok-w;
+  $('head').textContent=w?'عندك '+AR(w,'غلطة واحدة','غلطتين','غلطات','غلطة'):e?'مفيش غلطات في اللي حليته':'ولا غلطة';
+  $('sub').textContent=`${ok} صح من ${n}، يعني ${Math.round(ok/n*100)}%`+(e?`، و${AR(e,'سؤال واحد','سؤالين','أسئلة','سؤال')} من غير إجابة`:'');
+  $('tray').innerHTML=st.map((c,k)=>`<li role="img" aria-label="سؤال ${k+1}: ${['غلط','صح','من غير إجابة'][c]}">${olive(c)}</li>`).join('');
+  $('key').textContent='كل نقطة سؤال بالترتيب. الأحمر غلط'+(e?'، والفاضي من غير إجابة':'')+'.';
+  const bad=S.ids.filter((_,k)=>st[k]!==1),good=S.ids.filter((_,k)=>st[k]===1);
+  $('redo').hidden=$('fixs').hidden=!bad.length;
+  $('fix').innerHTML=bad.map(i=>item(i,1)).join('');
+  $('ok').innerHTML=good.map(i=>item(i,0)).join('');$('ok').parentNode.hidden=!good.length;
+  const cs=[1,2,3,4,5,6,7].map(c=>{const x=S.ids.map((i,k)=>[i,k]).filter(([i])=>Q[i][0]===c);return[c,x.length,x.filter(([,k])=>st[k]===1).length]}).filter(x=>x[1]);
+  $('tb').innerHTML=cs.map(([c,t,g])=>`<b>${CH[c]}</b><div><i style="width:${g/t*100}%"></i></div><span>${g} من ${t}</span>`).join('');
+  if(focus)$('head').focus({preventScroll:true});
+}
+$('chs').innerHTML=[1,2,3,4,5,6,7].map(c=>`<label><input type="checkbox" id="c${c}" value="${c}" checked>${CH[c]}</label>`).join('');
+$('begin').onclick=()=>{
+  const c=[...document.querySelectorAll('#chs input:checked')].map(x=>+x.value);
+  $('err').textContent=c.length?'':'اختار جزء واحد على الأقل.';
+  if(c.length)begin(pick(c,+document.querySelector('#cnt input:checked').value));
+};
+$('rgo').onclick=()=>show('exam',true);
+$('ops').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.ans[S.ids[S.i]]=+b.dataset.v;save();draw();$('ops').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+$('prev').onclick=()=>go(S.i-1);
+$('next').onclick=()=>S.i===S.ids.length-1?ask():go(S.i+1);
+$('map').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.k)};
+$('cno').onclick=()=>{const k=S.ids.findIndex(i=>!(i in S.ans));go(k<0?S.i:k)};
+$('cyes').onclick=()=>show('res',true);
+$('again').onclick=()=>show('start',true);
+$('redo').onclick=()=>begin(shuf(S.ids.filter(i=>S.ans[i]!==Q[i][4])));
+addEventListener('keydown',e=>{
+  if(S.view!=='exam'||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==='ArrowLeft'&&S.i<S.ids.length-1)go(S.i+1);
+  else if(e.key==='ArrowRight'&&S.i)go(S.i-1);
+  else if(/^[1-4]$/.test(e.key))$('ops').children[e.key-1]?.click();
+});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+const boot=d=>{const s=d?.ids?d:load();if(s?.ids?.every(i=>Q[i]))S=s;show(S.view==='exam'&&!d?.ids?'start':S.view||'start')};
+hot?.ready?hot.ready(boot):boot(hot?.data??{});
+}
+</script>
+</body>
+</html>
